@@ -1,0 +1,127 @@
+RewriteEngine On
+RewriteCond %{REQUEST_METHOD} ^TRACE
+RewriteRule .* - [F]
+
+
+RewriteRule ^id([0-9]+)$ info.php?nk=$1 [L,QSA] ## Анкета
+RewriteRule ^zodiaks([0-9]+)-([a-z]+)$ infos.php?nk=$1&mod=$2 [L,QSA] ## Фото
+RewriteRule ^ids([0-9]+)$ infos.php?nk=$1 [L,QSA] ## Анкета
+
+RewriteRule ^zodiak([0-9]+)-([a-z]+)$ info.php?nk=$1&mod=$2 [L,QSA] ## Фото
+RewriteRule ^photo([0-9]+)$ photo.php?nk=$1 [L,QSA] ## Фото
+RewriteRule ^stena([0-9]+)$ stena.php?nk=$1 [L,QSA] ## Стена
+RewriteRule ^opinions([0-9]+)$ opinions.php?nk=$1 [L,QSA] ## Мнения
+RewriteRule ^questions([0-9]+)$ questions.php?nk=$1 [L,QSA] ## Вопросы
+####### Альбомы ########################################################################
+RewriteRule ^my_albums$ my_albums.php [L,QSA]                                          #
+RewriteRule ^new_album$ new_album.php [L,QSA]                                          #
+RewriteRule ^add_foto$ add_foto.php [L,QSA]                                            #
+RewriteRule ^album([0-9]+)$ album.php?nk=$1 [L,QSA]                                    #
+RewriteRule ^album([0-9]+)_([0-9]+)$ album.php?nk=$1&album=$2 [L,QSA]                  #
+RewriteRule ^album([0-9]+).([0-9]+)$ album.php?nk=$1&album=$2 [L,QSA]                  #
+RewriteRule ^album([0-9]+)_([0-9]+)_([0-9]+)$ album.php?nk=$1&album=$2&foto=$3 [L,QSA] #
+########################################################################################
+
+RewriteRule ^audio([0-9]+)$ audio.php?nk=$1 [L,QSA]
+RewriteRule ^audio([0-9]+)_([0-9]+)$ audio.php?nk=$1&mid=$2 [L,QSA]
+
+RewriteRule ^video([0-9]+)$ video.php?nk=$1 [L,QSA]
+RewriteRule ^video([0-9]+)_([0-9]+)$ video.php?nk=$1&mid=$2 [L,QSA]
+
+RewriteRule ^groups/group([0-9]+)$ groups/index.php?mod=group&gid=$1 [L,QSA]
+
+RewriteRule ^diaries([0-9]+)$ diaries.php?mod=user&nk=$1 [L,QSA]
+
+RewriteRule ^gifts([0-9]+)$ gifts/?nk=$1 [L,QSA]
+RewriteRule ^gifts([0-9]+)_([0-9]+)$ gifts/?nk=$1&gift=$2&mod=read [L,QSA]
+
+RewriteRule ^([a-z0-9]+)$ $1.php [L,QSA]
+RewriteRule ^([a-z0-9]+)_([a-z0-9]+)$ $1_$2.php [L,QSA]
+RewriteRule ^([a-z0-9]+)/([a-z0-9]+)$ $1/$2.php [L,QSA]
+RewriteRule ^([a-z0-9]+)/([a-z0-9]+)_([a-z0-9]+)$ $1/$2_$3.php [L,QSA]
+########################Ссылки##########################################################
+RewriteRule ^([a-z0-9]+).php10$ $1.php [L,QSA]                                         #
+RewriteRule ^([a-z0-9]+).wml$ $1.php [L,QSA]                                           #
+RewriteRule ^([a-z0-9]+).html$ $1.php [L,QSA]                                          #
+RewriteRule ^([a-z0-9]+).cgi$ $1.php [L,QSA]                                           #
+RewriteRule ^([a-z0-9]+).perl$ $1.php [L,QSA]                                          #
+RewriteRule ^([a-z0-9]+).shaxter$ $1.php [L,QSA]                                       #
+RewriteRule ^([a-z0-9]+).shaxty$ $1.php [L,QSA]                                        #
+                                                                                       #
+RewriteRule ^([a-z0-9]+)_([a-z0-9]+).php10$ $1_$2.php [L,QSA]                          #
+RewriteRule ^([a-z0-9]+)_([a-z0-9]+).wml$ $1_$2.php [L,QSA]                            #
+RewriteRule ^([a-z0-9]+)_([a-z0-9]+).html$ $1_$2.php [L,QSA]                           #
+RewriteRule ^([a-z0-9]+)_([a-z0-9]+).cgi$ $1_$2.php [L,QSA]                            #
+RewriteRule ^([a-z0-9]+)_([a-z0-9]+).perl$ $1_$2.php [L,QSA]                           #
+RewriteRule ^([a-z0-9]+)_([a-z0-9]+).shaxter$ $1_$2.php [L,QSA]                        #
+RewriteRule ^([a-z0-9]+)_([a-z0-9]+).shaxty$ $1_$2.php [L,QSA]                         #
+                                                                                       #
+RewriteRule ^([a-z0-9]+)/([a-z0-9]+).php10$ $1/$2.php [L,QSA]                          #
+RewriteRule ^([a-z0-9]+)/([a-z0-9]+).wml$ $1/$2.php [L,QSA]                            #
+RewriteRule ^([a-z0-9]+)/([a-z0-9]+).html$ $1/$2.php [L,QSA]                           #
+RewriteRule ^([a-z0-9]+)/([a-z0-9]+).cgi$ $1/$2.php [L,QSA]                            #
+RewriteRule ^([a-z0-9]+)/([a-z0-9]+).perl$ $1/$2.php [L,QSA]                           #
+RewriteRule ^([a-z0-9]+)/([a-z0-9]+).shaxter$ $1/$2.php [L,QSA]                        #
+RewriteRule ^([a-z0-9]+)/([a-z0-9]+).shaxty$ $1/$2.php [L,QSA]                         #
+                                                                                       #
+RewriteRule ^([a-z0-9]+)/([a-z0-9]+)_([a-z0-9]+).php10$ $1/$2_$3.php [L,QSA]           #
+RewriteRule ^([a-z0-9]+)/([a-z0-9]+)_([a-z0-9]+).wml$ $1/$2_$3.php [L,QSA]             #
+RewriteRule ^([a-z0-9]+)/([a-z0-9]+)_([a-z0-9]+).html$ $1/$2_$3.php [L,QSA]            #
+RewriteRule ^([a-z0-9]+)/([a-z0-9]+)_([a-z0-9]+).cgi$ $1/$2_$3.php [L,QSA]             #
+RewriteRule ^([a-z0-9]+)/([a-z0-9]+)_([a-z0-9]+).perl$ $1/$2_$3.php [L,QSA]            #
+RewriteRule ^([a-z0-9]+)/([a-z0-9]+)_([a-z0-9]+).shaxter$ $1/$2_$3.php [L,QSA]         #
+RewriteRule ^([a-z0-9]+)/([a-z0-9]+)_([a-z0-9]+).shaxty$ $1/$2_$3.php [L,QSA]          #
+########################################################################################
+
+
+
+
+Addtype application/zip .zip
+Addtype application/x-rar-compressed .rar
+AddType application/vnd.sonyericsson.mms-template tpl
+AddType application/vnd.eri.thm .thm
+AddType application/vnd.mophun.application .mpn
+AddType application/vnd.mophun.certificate .mpc
+AddType application/vnd.smaf .mmf
+AddType application/x-tar .hid
+Addtype application/smil .smil
+Addtype application/smil .smi
+Addtype application/java-archive .jar
+Addtype application/vnd.symbian.install .sis
+Addtype application/vnd.wap.mms-message .mms
+Addtype application/octet-stream .exe
+
+Addtype text/x-imelody .imy
+Addtype text/x-emelody .emy
+Addtype text/x-vcard .vcf
+Addtype text/x-vcalendar .vcs
+Addtype text/calendar .ics
+AddType text/vnd.sun.j2me.app-descriptor;charset=UTF-8 .jad
+addtype text/x-vmel .mel
+addtype text/x-vmel .emy
+
+addtype audio/imelody .imy
+AddType audio/amr .amr
+AddType audio/x-wav .wav
+Addtype audio/wav .wav
+Addtype audio/midi .midi
+Addtype audio/midi .mid
+Addtype audio/rmf .rmf
+
+Addtype image/jpeg .jpg
+Addtype image/jpeg .jpeg
+Addtype image/gif .gif
+Addtype image/png .png
+Addtype image/bmp .bmp
+
+AddType video/mp4 .mp4
+Addtype video/3gpp .3gp
+
+RemoveHandler .phtml .php3 .php4 .php5 .php6 .phps .cgi .pl .asp .aspx .shtml .shtm .fcgi .fpl .jsp .py
+AddType application/x-httpd-php-source .phtml .php3 .php4 .php5 .php6 .phps .cgi .pl .asp .aspx .shtml .shtm .fcgi .fpl .jsp .py
+
+
+DirectoryIndex index.php
+AddDefaultCharset UTF-8
+Options -Indexes
+

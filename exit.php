@@ -1,0 +1,11 @@
+<? // àâòîð -=ØÀÕÒÅÐ=-  http://waphp.ruphp // àâòîð -=ØÀÕÒÅÐ=-  http://waphp.ru
+require'includes.php';
+
+session_name("SID");
+session_start();
+setcookie('cookid', '');
+setcookie('cookps', '');
+session_destroy();
+header("Location: /");
+
+// àâòîð -=ØÀÕÒÅÐ=-  http://waphp.ru ?>
